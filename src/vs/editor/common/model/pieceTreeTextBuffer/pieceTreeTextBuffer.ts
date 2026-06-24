@@ -41,7 +41,7 @@ export class PieceTreeTextBuffer extends Disposable implements ITextBuffer {
 	private readonly _onDidChangeContent: Emitter<void> = this._register(new Emitter<void>());
 	public get onDidChangeContent(): Event<void> { return this._onDidChangeContent.event; }
 
-	constructor(chunks: StringBuffer[], BOM: string, eol: '\r\n' | '\n', containsRTL: boolean, containsUnusualLineTerminators: boolean, isBasicASCII: boolean, eolNormalized: boolean) {
+	constructor(chunks: StringBuffer[], BOM: string, eol: '\r\n' | '\n' | '\r', containsRTL: boolean, containsUnusualLineTerminators: boolean, isBasicASCII: boolean, eolNormalized: boolean) {
 		super();
 		this._BOM = BOM;
 		this._mightContainNonBasicASCII = !isBasicASCII;
@@ -78,7 +78,7 @@ export class PieceTreeTextBuffer extends Disposable implements ITextBuffer {
 	public getBOM(): string {
 		return this._BOM;
 	}
-	public getEOL(): '\r\n' | '\n' {
+	public getEOL(): '\r\n' | '\n' | '\r' {
 		return this._pieceTree.getEOL();
 	}
 

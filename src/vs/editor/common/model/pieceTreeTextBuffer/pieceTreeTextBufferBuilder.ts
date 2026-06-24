@@ -24,7 +24,7 @@ class PieceTreeTextBufferFactory implements ITextBufferFactory {
 		private readonly _normalizeEOL: boolean
 	) { }
 
-	private _getEOL(defaultEOL: DefaultEndOfLine): '\r\n' | '\n' {
+	private _getEOL(defaultEOL: DefaultEndOfLine): '\r\n' | '\n' | '\r' {
 		const totalEOLCount = this._cr + this._lf + this._crlf;
 		const totalCRCount = this._cr + this._crlf;
 		if (totalEOLCount === 0) {
@@ -34,6 +34,9 @@ class PieceTreeTextBufferFactory implements ITextBufferFactory {
 		if (totalCRCount > totalEOLCount / 2) {
 			// More than half of the file contains \r\n ending lines
 			return '\r\n';
+		} else if (totalCRCount <= totalEOLCount / 2) {
+			// More than half of the file contains \r ending lines
+			return '\r';
 		}
 		// At least one line more ends in \n
 		return '\n';
@@ -45,7 +48,9 @@ class PieceTreeTextBufferFactory implements ITextBufferFactory {
 
 		if (this._normalizeEOL &&
 			((eol === '\r\n' && (this._cr > 0 || this._lf > 0))
-				|| (eol === '\n' && (this._cr > 0 || this._crlf > 0)))
+				|| (eol === '\n' && (this._cr > 0 || this._crlf > 0))
+				|| (eol === '\r' && (this._lf > 0 || this._crlf > 0))
+			)
 		) {
 			// Normalize pieces
 			for (let i = 0, len = chunks.length; i < len; i++) {
